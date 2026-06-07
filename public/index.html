@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto-Marketer AI Pipeline Dashboard</title>
+  <meta name="description" content="An autonomous full-stack AI marketing orchestration system that scrapes website content and generates campaign posters.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Premium Style sheet -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <div class="glow-bg"></div>
+
+  <main class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="title-gradient">Auto-Marketer AI</h1>
+      <p class="subtitle">Enter any URL to scrape context, write copy, and generate marketing poster graphics autonomously.</p>
+    </header>
+
+    <!-- Generator Section -->
+    <section class="generator-panel glass-card">
+      <form id="generator-form" class="url-input-container">
+        <input 
+          type="url" 
+          id="target-url" 
+          placeholder="https://example.com" 
+          required 
+          autocomplete="off"
+        >
+        <button type="submit" id="submit-btn">
+          <span>Generate Campaign</span>
+          <div class="btn-shine"></div>
+        </button>
+      </form>
+
+      <!-- Dynamic Progress Indicator (Hidden by default) -->
+      <div id="progress-container" class="progress-container hidden">
+        <div class="progress-bar">
+          <div id="progress-indicator" class="progress-indicator"></div>
+        </div>
+        
+        <div class="progress-steps">
+          <div class="step" id="step-scrape">
+            <div class="step-dot"></div>
+            <span class="step-label">Scraping URL</span>
+          </div>
+          <div class="step" id="step-llm">
+            <div class="step-dot"></div>
+            <span class="step-label">LLM Copywriting</span>
+          </div>
+          <div class="step" id="step-prompt">
+            <div class="step-dot"></div>
+            <span class="step-label">Visual Direction</span>
+          </div>
+          <div class="step" id="step-image">
+            <div class="step-dot"></div>
+            <span class="step-label">Rendering Graphic</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Panel (Hidden by default) -->
+    <section id="results-panel" class="results-panel hidden">
+      <h2 class="section-title">Latest Generated Campaign</h2>
+      
+      <div class="results-grid">
+        <!-- Graphic Output -->
+        <div class="graphic-card glass-card">
+          <div class="image-wrapper">
+            <img id="result-image" src="" alt="Generated Campaign Graphic">
+            <div class="image-overlay">
+              <a id="download-btn" href="" download="campaign-graphic.png" class="action-btn">
+                📥 Download PNG
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy & Prompts Output -->
+        <div class="copy-card glass-card">
+          <div class="card-section">
+            <div class="section-header">
+              <h3>📝 Marketing Caption</h3>
+              <button class="copy-text-btn" data-target="result-caption" id="btn-copy-caption">Copy Caption</button>
+            </div>
+            <p id="result-caption" class="caption-text"></p>
+          </div>
+
+          <div class="card-section">
+            <div class="section-header">
+              <h3>👁️ AI Image Prompt</h3>
+              <button class="copy-text-btn" data-target="result-prompt" id="btn-copy-prompt">Copy Prompt</button>
+            </div>
+            <p id="result-prompt" class="prompt-text"></p>
+          </div>
+
+          <div class="card-section metrics-section">
+            <h3>📊 Performance Diagnostics</h3>
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <span class="metric-name">Scraping:</span>
+                <span class="metric-val" id="metric-scrape">-</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Orchestration:</span>
+                <span class="metric-val" id="metric-llm">-</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-name">Graphic Gen:</span>
+                <span class="metric-val" id="metric-image">-</span>
+              </div>
+              <div class="metric-item highlight-metric">
+                <span class="metric-name">Total Time:</span>
+                <span class="metric-val" id="metric-total">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+      <h2 class="section-title">Campaign History & Archive</h2>
+      <div id="gallery-grid" class="gallery-grid">
+        <!-- Loaded dynamically via JavaScript -->
+        <div class="empty-gallery">No campaigns generated yet. Run the engine above!</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Auto-Marketer Engine | Powered by Groq, Hugging Face, & Express</p>
+  </footer>
+
+  <!-- App Logic -->
+  <script src="/js/app.js"></script>
+</body>
+</html>
