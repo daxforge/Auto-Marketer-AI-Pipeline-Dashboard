@@ -89,10 +89,23 @@ ${content}
 export async function generateImagePrompt(
   content: string,
   caption: string,
+  style?: string,
   logCallback?: (msg: string) => void
 ): Promise<LLMResult> {
   const startTime = performance.now();
   
+  const styleGuides: Record<string, string> = {
+    "poster": "The design must look like a cinematic, professional marketing poster. High contrast, clean margins, strong theatrical mood, bold center composition.",
+    "product shot": "The design must be high-end studio commercial product photography. Close-up focal point, pristine minimal setup background, soft diffused side-lighting, razor-sharp textures, depth of field.",
+    "social ad": "The design must look like a high-converting modern social media advertisement graphic. Vibrant colors, high contrast pop aesthetics, copy space built into the design for typography overlays.",
+    "banner": "The design must fit an ultra-wide panoramic web banner aspect ratio. Expansive horizon scenery, left-and-right balanced subjects, spacious empty center area for text elements.",
+    "square Instagram post": "The design must look like a 1:1 Instagram grid post. Centered framing, aesthetic lifestyle flat-lay or portrait, soft natural morning lighting, modern clean backdrop."
+  };
+
+  const selectedStyleText = style && styleGuides[style] 
+    ? styleGuides[style] 
+    : styleGuides["poster"];
+
   const systemPrompt = "You are a world class AI creative director. Your specialty is translating brand identities and ad copy into vivid, detailed, and visually stunning image prompts for Stable Diffusion.";
   const userPrompt = `
 Brand Content:
@@ -101,7 +114,10 @@ ${content}
 Caption:
 ${caption}
 
-Analyze the brand tone (e.g. premium, minimalist, vibrant, dark, organic, high-tech) and create a highly detailed AI image generation prompt for a premium marketing poster.
+Aesthetic Style & Composition Goal:
+${selectedStyleText}
+
+Analyze the brand tone (e.g. premium, minimalist, vibrant, dark, organic, high-tech) and create a highly detailed AI image generation prompt.
 The prompt should be written in English, as a descriptive paragraph, optimized for Stable Diffusion XL.
 Include details on:
 - Lighting (e.g., soft cinematic glow, dramatic volumetric light, neon rims)

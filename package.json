@@ -18,12 +18,15 @@
     "express": "^5.2.1",
     "groq-sdk": "^0.3.3",
     "jsdom": "^24.1.0",
-    "ora": "^5.4.1"
+    "ora": "^5.4.1",
+    "pdfkit": "^0.19.1",
+    "pptxgenjs": "^4.0.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/jsdom": "^21.1.7",
     "@types/node": "^20.14.2",
+    "@types/pdfkit": "^0.17.6",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5"
   },

@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const resultsPanel = document.getElementById("results-panel");
   const resultImage = document.getElementById("result-image");
   const downloadBtn = document.getElementById("download-btn");
+  const exportPdfBtn = document.getElementById("export-pdf-btn");
+  const exportPptxBtn = document.getElementById("export-pptx-btn");
   const resultCaption = document.getElementById("result-caption");
   const resultPrompt = document.getElementById("result-prompt");
   
@@ -31,6 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const url = targetUrlInput.value.trim();
+    const styleSelect = document.getElementById("image-style");
+    const style = styleSelect ? styleSelect.value : "poster";
 
     if (!url) return;
 
@@ -52,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ url })
+        body: JSON.stringify({ url, style })
       });
 
       // Stop simulation timers
@@ -69,8 +73,11 @@ document.addEventListener("DOMContentLoaded", () => {
       
       setTimeout(() => {
         // Display new results
+        const campaignId = data.imagePath.match(/campaign-(\d+)\.png/)?.[1] || "latest";
         resultImage.src = data.imagePath;
         downloadBtn.href = data.imagePath;
+        exportPdfBtn.href = `/api/export/pdf?id=${campaignId}`;
+        exportPptxBtn.href = `/api/export/pptx?id=${campaignId}`;
         resultCaption.textContent = data.caption;
         resultPrompt.textContent = data.imagePrompt;
 
@@ -202,10 +209,17 @@ document.addEventListener("DOMContentLoaded", () => {
           year: "numeric"
         });
 
+        const campaignId = campaign.imagePath.match(/campaign-(\d+)\.png/)?.[1] || "latest";
+
         return `
           <div class="gallery-card glass-card">
             <div class="gallery-img-wrapper">
               <img src="${campaign.imagePath}" alt="Campaign Preview" loading="lazy">
+              <div class="gallery-img-overlay">
+                <a href="/api/export/pdf?id=${campaignId}" target="_blank" class="gallery-action-btn" title="Export PDF">📄 PDF</a>
+                <a href="/api/export/pptx?id=${campaignId}" target="_blank" class="gallery-action-btn" title="Export PowerPoint">📊 PPTX</a>
+                <a href="${campaign.imagePath}" download="campaign-${campaignId}.png" class="gallery-action-btn" title="Download PNG">📥 PNG</a>
+              </div>
             </div>
             <div class="gallery-content">
               <a href="${campaign.url}" target="_blank" class="gallery-url">${campaign.url}</a>

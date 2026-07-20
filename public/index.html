@@ -35,6 +35,13 @@
           required 
           autocomplete="off"
         >
+        <select id="image-style" class="style-select">
+          <option value="poster" selected>🎬 Marketing Poster</option>
+          <option value="product shot">📸 Studio Product Shot</option>
+          <option value="social ad">📱 Social Media Ad</option>
+          <option value="banner">🚩 Web Banner (Wide)</option>
+          <option value="square Instagram post">📸 Square Instagram Post</option>
+        </select>
         <button type="submit" id="submit-btn">
           <span>Generate Campaign</span>
           <div class="btn-shine"></div>
@@ -80,6 +87,12 @@
             <div class="image-overlay">
               <a id="download-btn" href="" download="campaign-graphic.png" class="action-btn">
                 📥 Download PNG
+              </a>
+              <a id="export-pdf-btn" href="" target="_blank" class="action-btn">
+                📄 Export PDF Pitch
+              </a>
+              <a id="export-pptx-btn" href="" target="_blank" class="action-btn">
+                📊 Export PPTX Deck
               </a>
             </div>
           </div>
